@@ -1,0 +1,44 @@
+---
+title: New Sight Lease Platform
+slug: new-sight
+description: Production lease management system automating contract lifecycle, billing, and tenant notifications
+tech:
+  - NestJS
+  - React
+  - PostgreSQL
+  - Redis
+  - Tencent Cloud
+github: https://github.com/r1ckyIn/new-sight
+image: /images/projects/new-sight.svg
+featured: true
+order: 2
+---
+
+## Problem
+
+A Xuzhou incubator managing 50+ tenants relied on paper contracts, causing recurring billing errors, missed payment deadlines, and manual notification overhead. The lack of a digital system meant no audit trail and no automated billing cycle management.
+
+## Architecture
+
+Built with a **16-module NestJS backend** following clean architecture principles, a **React + Ant Design** frontend, **PostgreSQL** for relational data, and **Redis** for caching and job queues. Deployed to production on **Tencent Cloud** with automated CI/CD.
+
+The system models the full contract lifecycle from signing through termination, with FIFO payment allocation ensuring correct revenue recognition across overlapping lease terms.
+
+## Key Features
+
+- **Contract Lifecycle Management**: End-to-end automation from lease signing to renewal or termination
+- **FIFO Payment Allocation**: Automatic payment matching to outstanding bills using first-in-first-out ordering
+- **6 Scheduler Jobs**: Automated daily billing generation, overdue detection, renewal reminders, and maintenance scheduling
+- **SMS/WeChat Notifications**: Multi-channel tenant and landlord notifications triggered by billing events
+- **Audit Logging**: Complete audit trail for all financial transactions and contract modifications
+- **1,755+ Tests**: Comprehensive test suite covering billing edge cases, payment allocation, and notification flows
+
+## Impact
+
+Shipped to production on Tencent Cloud with automated daily billing, replacing paper-based contract management for 50+ tenants. The audit logging system provides the transparency required for incubator regulatory compliance.
+
+## Lessons Learned
+
+- FIFO payment allocation requires careful handling of partial payments and credit notes across billing periods
+- Scheduler jobs need idempotency guarantees to handle retries without double-billing
+- Multi-channel notification systems benefit from a unified message queue rather than per-channel dispatch

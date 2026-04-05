@@ -1,0 +1,43 @@
+---
+title: UniBoard
+slug: uniboard
+description: Unified academic dashboard with AI-powered course insights and multi-platform data aggregation
+tech:
+  - FastAPI
+  - Next.js 15
+  - Supabase
+  - Claude API
+  - MCP
+github: https://github.com/r1ckyIn/UniBoard
+image: /images/projects/uniboard.svg
+featured: true
+order: 1
+---
+
+## Problem
+
+Students face information overload across Canvas LMS, Ed Discussion, and course websites. Critical deadlines, announcements, and resources are scattered across multiple platforms with no unified view, leading to missed assignments and fragmented academic planning.
+
+## Architecture
+
+Built with a **FastAPI** backend handling 3-source API deduplication, a **Next.js 15** frontend with a GPA calculator, and **Supabase** for real-time data storage. The system integrates **Claude API** for AI-powered digests and a **17-tool MCP server** for extensible tool use.
+
+The backend aggregates data from Canvas LMS, Ed Discussion, and course websites into a normalized schema with a 15-table database design spanning 25 development phases.
+
+## Key Features
+
+- **3-Source Deadline Aggregation**: Deduplicates and normalizes deadlines from Canvas, Ed Discussion, and course sites into a single timeline
+- **AI-Powered Digests**: Claude API generates contextual summaries of course updates and discussion threads
+- **GPA Calculator**: Next.js 15 client with real-time grade tracking and projection
+- **17-Tool MCP Server**: Extensible Model Context Protocol server enabling AI assistants to interact with academic data
+- **Open Source**: Fully open-source with structured 25-phase development history
+
+## Impact
+
+Shipped as an open-source platform with a 15-table schema and AI-powered 3-source deadline aggregation, providing students a single dashboard for their entire academic workflow.
+
+## Lessons Learned
+
+- Designing a deduplication pipeline for heterogeneous API sources requires careful normalization at the data layer, not the UI layer
+- MCP server architecture enables clean separation between AI capabilities and domain logic
+- Supabase real-time subscriptions simplify live dashboard updates compared to manual WebSocket management

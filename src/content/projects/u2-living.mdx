@@ -1,0 +1,43 @@
+---
+title: U2 Living Supply Chain
+slug: u2-living
+description: Production supply chain platform with 9-state order engine processing 500+ monthly orders
+tech:
+  - NestJS
+  - React
+  - Prisma
+  - MySQL
+  - Redis
+github: https://github.com/r1ckyIn/u2-living
+image: /images/projects/u2-living.svg
+featured: true
+order: 3
+---
+
+## Problem
+
+U2 Living, a B2B fabric intermediary managing 500+ monthly orders for 100+ suppliers and 50+ customers, relied on manual processes to track the inquiry-to-settlement workflow. Order status, inventory levels, and procurement timelines were managed through spreadsheets and phone calls, creating bottlenecks and errors at scale.
+
+## Architecture
+
+Built with **NestJS + React** as a full-stack TypeScript application, using **Prisma** as the ORM with **MySQL** for transactional data and **Redis** for caching and session management. The system implements **WeChat OAuth** for supplier/customer authentication and deploys via **Tencent Cloud CI/CD**.
+
+The core innovation is a **9-state order engine** modeling the complete lifecycle from inquiry through settlement, with state transitions enforced at the database level.
+
+## Key Features
+
+- **9-State Order Engine**: Models inquiry, quotation, confirmation, production, quality check, shipping, delivery, invoicing, and settlement
+- **Real-Time Tracking**: Live order status updates visible to suppliers, customers, and internal operations
+- **Supply Chain Digitization**: Complete inquiry-to-settlement workflow replacing manual spreadsheet processes
+- **WeChat OAuth Integration**: Single sign-on for the Chinese B2B ecosystem where WeChat is the primary business communication platform
+- **Tencent Cloud CI/CD**: Automated deployment pipeline with staging and production environments
+
+## Impact
+
+Delivered a 15-phase production platform with 400+ commits, enabling real-time tracking for 500+ monthly orders across 100+ suppliers and 50+ customers. Digitized the entire supply chain workflow from inquiry to settlement.
+
+## Lessons Learned
+
+- State machine patterns with enforced transitions prevent invalid order states in production, even when multiple actors modify the same order concurrently
+- B2B platforms require careful role-based access control since suppliers, customers, and operators need different views of the same data
+- WeChat OAuth integration requires handling both browser-based and in-app flows, as users access the platform from both desktop and WeChat's built-in browser
